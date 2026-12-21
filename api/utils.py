@@ -4,7 +4,7 @@ import os
 import requests
 
 from api.models import Result
-from base.settings.base import OBJECT_STORAGE_URL, MEDIA_ROOT
+from base.settings.base import OBJECT_STORAGE_URL, MEDIA_ROOT, STT_API_URL
 
 
 class FileClass:
@@ -46,7 +46,7 @@ def stt_api(file):
     """file -> STT 모델에 전달"""
     """result file -> JSON"""
 
-    model_url = "https://bigdataws.wehago.com/model_api/stt/asr"
+    model_url = STT_API_URL
     audio = file.file
 
     body_context = {'audio': audio}

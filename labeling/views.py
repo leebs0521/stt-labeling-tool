@@ -6,7 +6,7 @@ import requests
 from django.shortcuts import render, redirect
 from django.core.paginator import Paginator
 
-from base.settings.base import OBJECT_STORAGE_URL, MEDIA_ROOT
+from base.settings.base import OBJECT_STORAGE_URL, MEDIA_ROOT, STT_API_URL
 from labeling.models import AudioFile, STTResult
 
 import os
@@ -136,7 +136,7 @@ def stt_api(file):
     """file -> STT 모델에 전달"""
     """result file -> JSON"""
 
-    model_url = "https://bigdataws.wehago.com/model_api/stt/asr"
+    model_url = STT_API_URL
     audio = file.audio_file.file
 
     body_context = {'audio': audio}

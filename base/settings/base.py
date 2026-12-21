@@ -5,7 +5,7 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '-)1d81d3gtc4up!7#x$6c=3r)jfc75u=2b4lkug^72nx3hj4+&'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-key')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -24,7 +24,6 @@ CORS_ALLOW_HEADERS = (
     'x-csrftoken',
     'user-agent',
     'accept-encoding',
-    'wehago-sign',
     'client-id',
     'transaction-id',
     'Referer',
@@ -95,7 +94,7 @@ WSGI_APPLICATION = 'base.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, '../../db.sqlite3'),
+        'NAME': os.path.join(BASE_DIR, '../db.sqlite3'),
     }
 }
 
@@ -127,7 +126,7 @@ CACHES = {
 
 LANGUAGE_CODE = 'ko-kr'
 
-TIME_ZONE = 'Asia/seoul'
+TIME_ZONE = 'Asia/Seoul'
 
 USE_I18N = True
 
@@ -144,7 +143,6 @@ STATICFILES_DIRS = [(os.path.join(BASE_DIR, '../static')), ]
 
 TEMPLATE_DIRS = [(os.path.join(BASE_DIR, '../templates')), ]
 
-CONFIG_DIR = os.path.join(BASE_DIR, '../db_config/')
 
 MEDIA_URL = '/media/'
 
@@ -154,3 +152,6 @@ MEDIA_ROOT = os.path.join(BASE_DIR, '../media')
 UPDATE = False
 
 SERVICE_NAME = 'simulator'
+
+# STT 모델 API 주소 (환경 변수 STT_API_URL로 변경 가능). 기본값은 tools/mock_stt.py 모킹 서버
+STT_API_URL = os.environ.get('STT_API_URL', 'http://127.0.0.1:9000/stt')
